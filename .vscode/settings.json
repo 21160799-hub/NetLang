@@ -1,0 +1,7 @@
+{
+  "java.project.sourcePaths": ["src"],
+  "java.project.outputPath": "out",
+  "files.encoding": "utf8",
+  "files.eol": "\n",
+  "terminal.integrated.defaultProfile.windows": "Command Prompt"
+}

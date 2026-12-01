@@ -1,0 +1,21 @@
+! ===== Switch SW1 =====
+vlan 10
+ name Administracion
+vlan 20
+ name Laboratorios
+vlan 30
+ name Docentes
+!
+interface range fa0/1 - 8
+ switchport mode access
+ switchport access vlan 20
+interface fa0/9
+ switchport mode access
+ switchport access vlan 10
+interface fa0/24
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30
+!
+interface vlan 20
+ ip address 192.168.20.1 255.255.255.0
+ no shutdown

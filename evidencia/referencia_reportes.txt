@@ -1,0 +1,108 @@
+=== TABLA DE SIMBOLOS ===
+Nombre         Categoria Tipo    Ambito           Linea  Direccion   Detalle
+ADMIN          vlan      vlan    global           1      .data+0     id=10, nombre="Administracion"
+LABS           vlan      vlan    global           2      .data+8     id=20, nombre="Laboratorios"
+DOCS           vlan      vlan    global           3      .data+16    id=30, nombre="Docentes"
+SW1            switch    -       global           5      -           
+p              var       int     switch SW1       6      .data+24    
+hostsLabs      var       int     switch SW1       7      .data+28    
+
+=== TABLA DE DIRECCIONES ===
+Segmento         Direccion   Bytes Simbolo        Ambito
+.data            +0          8     ADMIN          global
+.data            +8          8     LABS           global
+.data            +16         8     DOCS           global
+.data            +24         4     p              switch SW1
+.data            +28         4     hostsLabs      switch SW1
+Segmento .data: 32 bytes (variables globales, locales de switch y registros de VLAN)
+
+=== ARBOLES DE EXPRESION ===
+Linea 9: while (p <= 8) {
+  Expresion: p <= 8   | postfija: p 8 <=
+     <=
+    ┌─┴─┐
+    p   8
+
+Linea 11: p = p + 1;
+  Expresion: p + 1   | postfija: p 1 +
+      +
+    ┌─┴─┐
+    p   1
+
+Linea 17: if (hostsLabs > 30) {
+  Expresion: hostsLabs > 30   | postfija: hostsLabs 30 >
+            >
+        ┌───┴────┐
+    hostsLabs   30
+
+
+=== PILA SEMANTICA ===
+Linea 11: p = p + 1;
+  Paso Accion                                                   Pila semantica (base -> tope)
+  1   push p                                                   [p]
+  2   push 1                                                   [p, 1]
+  3   pop 1, pop p; emit (+); push t2                          [t2]
+
+=== CUADRUPLOS: principal (sin optimizar) ===
+N    Etq   Op      Arg1                   Arg2                   Resultado
+1          vlan    10                     "Administracion"       ADMIN
+2          vlan    20                     "Laboratorios"         LABS
+3          vlan    30                     "Docentes"             DOCS
+4          switch  SW1                    -                      -
+5          =       1                      -                      p
+6          =       25                     -                      hostsLabs
+7    L1    <=      p                      8                      t1
+8          jpF     t1                     -                      13
+9          portA   p                      LABS                   -
+10         +       p                      1                      t2
+11         =       t2                     -                      p
+12         jmp     -                      -                      7
+13   L2    portA   9                      ADMIN                  -
+14         portT   24                     [ADMIN, LABS, DOCS]    -
+15         >       hostsLabs              30                     t3
+16         jpF     t3                     -                      21
+17         wbeg    warn                   -                      -
+18         wpS     "La VLAN LABS excede 30 hosts" -                      -
+19         wend    warn                   -                      -
+20         jmp     -                      -                      22
+21   L3    addr    LABS                   192.168.20.1           24
+22   L4    fin     -                      -                      -
+
+=== CUADRUPLOS: principal (optimizados) ===
+N    Etq   Op      Arg1                   Arg2                   Resultado
+1          vlan    10                     "Administracion"       ADMIN
+2          vlan    20                     "Laboratorios"         LABS
+3          vlan    30                     "Docentes"             DOCS
+4          switch  SW1                    -                      -
+5          =       1                      -                      p
+6    L1    <=      p                      8                      t1
+7          jpF     t1                     -                      11
+8          portA   p                      LABS                   -
+9          +       p                      1                      p
+10         jmp     -                      -                      6
+11   L2    portA   9                      ADMIN                  -
+12         portT   24                     [ADMIN, LABS, DOCS]    -
+13         addr    LABS                   192.168.20.1           24
+14         fin     -                      -                      -
+
+=== COSTOS: antes vs despues de optimizar ===
+Metrica                                        Sin optimizar   Optimizado   Mejora
+Cuadruplos (tamano del codigo intermedio)                22           14      36%
+Cuadruplos ejecutados (tiempo de ejecucion)              62           51      18%
+Temporales distintos (memoria de trabajo)                 3            1      67%
+Variables de usuario referenciadas                        5            4      20%
+Instrucciones x86 generadas                              75           59      21%
+Temporales derramados a la pila (spill)                   0            0        -
+Bytes de marcos de pila (suma por rutina)                12           12       0%
+Profundidad maxima de llamadas (pila)                     1            1
+
+Tecnicas aplicadas (numero de transformaciones):
+  Propagación de constantes (global, flujo de datos)         2
+  Eliminación de código muerto (asignaciones no usadas)      2
+  Mirilla: fusión de (op, t) + (=, t, v)                     1
+  Plegado de constantes (local)                              1
+  Eliminación de ramas con condición constante               1
+  Eliminación de código inalcanzable                         4
+  Mirilla: saltos redundantes / salto a salto                1
+
+OK: script IOS escrito en evidencia/referencia.ios (21 lineas)

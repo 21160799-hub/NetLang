@@ -1,0 +1,52 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "NetLang",
+  "scopeName": "source.netlang",
+  "patterns": [
+    { "include": "#comentarios" },
+    { "include": "#cadenas" },
+    { "include": "#numeros" },
+    { "include": "#palabras" },
+    { "include": "#funciones" },
+    { "include": "#operadores" }
+  ],
+  "repository": {
+    "comentarios": {
+      "patterns": [
+        { "name": "comment.line.double-slash.netlang", "match": "//.*$" },
+        { "name": "comment.block.netlang", "begin": "/\\*", "end": "\\*/" }
+      ]
+    },
+    "cadenas": {
+      "patterns": [
+        { "name": "string.quoted.double.netlang", "match": "\"[^\"\\n]*\"" },
+        { "name": "invalid.illegal.netlang", "match": "\"[^\"\\n]*$" }
+      ]
+    },
+    "numeros": {
+      "patterns": [
+        { "name": "constant.numeric.ip.netlang", "match": "\\b\\d{1,3}(?:\\.\\d{1,3}){3}\\b" },
+        { "name": "constant.numeric.integer.netlang", "match": "\\b\\d+\\b" }
+      ]
+    },
+    "palabras": {
+      "patterns": [
+        { "name": "keyword.control.netlang", "match": "\\b(if|else|while|return)\\b" },
+        { "name": "keyword.declaration.netlang", "match": "\\b(vlan|switch|func)\\b" },
+        { "name": "keyword.other.netlang", "match": "\\b(port|address|warn|show|id|name|access|trunk|allow)\\b" },
+        { "name": "storage.type.netlang", "match": "\\b(int|string|bool|ip|list)\\b" },
+        { "name": "constant.language.netlang", "match": "\\b(true|false)\\b" }
+      ]
+    },
+    "funciones": {
+      "patterns": [
+        { "name": "entity.name.function.netlang", "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=\\s*\\()" }
+      ]
+    },
+    "operadores": {
+      "patterns": [
+        { "name": "keyword.operator.netlang", "match": "<=|>=|==|!=|&&|\\|\\||[-+*/<>!=]" }
+      ]
+    }
+  }
+}

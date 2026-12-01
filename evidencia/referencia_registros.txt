@@ -1,0 +1,5 @@
+=== ASIGNACION DE REGISTROS (barrido lineal; pool: ECX, ESI, EDI) ===
+Rutina principal  (marco de pila: 12 bytes)
+   t1       [6,7] -> ECX
+OK: ensamblador escrito en evidencia/referencia.asm
+    nasm -f elf32 evidencia/referencia.asm -o prog.o && ld -m elf_i386 prog.o -o prog && ./prog

@@ -1,0 +1,11 @@
+vlan 20
+ name Laboratorios
+vlan 30
+ name Docentes
+! ===== Switch SW1 =====
+! campus ITO, VLAN Laboratorios con id 20
+! puerta de enlace distinta de 10.0.0.1
+! id de DOCS: 30
+interface vlan 20
+ ip address 192.168.20.1 255.255.255.0
+ no shutdown

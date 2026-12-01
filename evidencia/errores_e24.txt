@@ -1,0 +1,6 @@
+=== ERRORES (4) ===
+[E07] Error semantico, linea 3, col 6: ID de VLAN duplicado: 10 (ya lo usa 'ADMIN', linea 2)
+[E03] Error semantico, linea 5, col 9: no se puede asignar string a la variable 'p' de tipo int
+[E06] Error semantico, linea 6, col 19: el puerto se asigna a la VLAN 'DOCS', que no esta declarada
+[E01] Error semantico, linea 7, col 5: variable no declarada: 'q'
+

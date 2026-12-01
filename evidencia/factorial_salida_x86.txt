@@ -1,0 +1,11 @@
+! ===== Switch PRUEBA =====
+! mcd(48, 18) = 6
+! 0! = 1  iterativo: 1
+! 1! = 1  iterativo: 1
+! 2! = 2  iterativo: 2
+! 3! = 6  iterativo: 6
+! 4! = 24  iterativo: 24
+! 5! = 120  iterativo: 120
+! 6! = 720  iterativo: 720
+! 7! = 5040  iterativo: 5040
+! 8! = 40320  iterativo: 40320

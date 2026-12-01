@@ -1,0 +1,12 @@
+! ===== Switch PRUEBA =====
+! fib(0) = 0  iterativa: 0
+! fib(1) = 1  iterativa: 1
+! fib(2) = 1  iterativa: 1
+! fib(3) = 2  iterativa: 2
+! fib(4) = 3  iterativa: 3
+! fib(5) = 5  iterativa: 5
+! fib(6) = 8  iterativa: 8
+! fib(7) = 13  iterativa: 13
+! fib(8) = 21  iterativa: 21
+! fib(9) = 34  iterativa: 34
+! fib(10) = 55  iterativa: 55

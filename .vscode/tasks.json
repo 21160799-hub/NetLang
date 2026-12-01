@@ -1,0 +1,41 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "NetLang: compilar",
+      "type": "shell",
+      "command": "javac -encoding UTF-8 -d out src/netlang/*.java",
+      "windows": { "command": "compilar.bat" },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "NetLang: ejecutar archivo actual (cuadruplos y optimizacion)",
+      "type": "shell",
+      "command": "java -cp out netlang.Main \"${file}\" --simbolos --cuad --opt --stats",
+      "windows": { "command": "netlang \"${file}\" --simbolos --cuad --opt --stats" },
+      "problemMatcher": []
+    },
+    {
+      "label": "NetLang: script Cisco IOS del archivo actual",
+      "type": "shell",
+      "command": "java -cp out netlang.Main \"${file}\" -o salida.ios && cat salida.ios",
+      "windows": { "command": "netlang \"${file}\" -o salida.ios && type salida.ios" },
+      "problemMatcher": []
+    },
+    {
+      "label": "NetLang: demostracion completa",
+      "type": "shell",
+      "command": "bash demo_wsl.sh",
+      "windows": { "command": "demo.bat" },
+      "problemMatcher": []
+    },
+    {
+      "label": "NetLang: pruebas",
+      "type": "shell",
+      "command": "java -cp out netlang.Pruebas",
+      "windows": { "command": "pruebas.bat" },
+      "problemMatcher": []
+    }
+  ]
+}

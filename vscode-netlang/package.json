@@ -1,0 +1,52 @@
+{
+  "name": "netlang-vscode",
+  "displayName": "NetLang",
+  "description": "Lenguaje NetLang: colores y errores en tiempo real (subrayado rojo) al escribir codigo .nl",
+  "version": "1.0.0",
+  "publisher": "netlang",
+  "license": "MIT",
+  "engines": { "vscode": "^1.60.0" },
+  "categories": ["Programming Languages", "Linters"],
+  "keywords": ["netlang", "compilador", "cisco", "vlan"],
+  "main": "./extension.js",
+  "activationEvents": ["onLanguage:netlang"],
+  "extensionKind": ["workspace"],
+  "contributes": {
+    "languages": [
+      {
+        "id": "netlang",
+        "aliases": ["NetLang", "netlang"],
+        "extensions": [".nl"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "netlang",
+        "scopeName": "source.netlang",
+        "path": "./syntaxes/netlang.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "NetLang",
+      "properties": {
+        "netlang.javaPath": {
+          "type": "string",
+          "default": "java",
+          "description": "Comando o ruta de Java (JDK 11 o superior). Por omision se usa 'java' del PATH."
+        },
+        "netlang.classPath": {
+          "type": "string",
+          "default": "",
+          "description": "Opcional: carpeta con las clases compiladas del compilador (por ejemplo, la carpeta 'out' del proyecto). Si esta vacio se usa la copia incluida en la extension."
+        },
+        "netlang.retardoMs": {
+          "type": "number",
+          "default": 400,
+          "minimum": 100,
+          "description": "Milisegundos de espera despues de dejar de escribir antes de revisar el codigo."
+        }
+      }
+    }
+  }
+}
